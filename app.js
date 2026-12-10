@@ -54,6 +54,8 @@ if(gs.length){
  addEventListener('keydown',function(e){if(!lbx.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
  var tx=0;lbx.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});lbx.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
 }
+/* one film at a time (sound stays on) */
+d.addEventListener('play',function(e){var t=e.target;if(!t||t.tagName!=='VIDEO'||!t.controls)return;$$('video[controls]').forEach(function(v){if(v!==t&&!v.paused)v.pause()})},true);
 /* contact form -> WhatsApp */
 var f=$('#enquiry');
 if(f)f.addEventListener('submit',function(e){e.preventDefault();var v=function(n){return f.elements[n].value.trim()};
