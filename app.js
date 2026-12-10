@@ -3,7 +3,7 @@ var d=document,$=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){r
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* loader (logo video) */
 var L=$('.loader'),LV=L&&$('video',L),busy=false;
-function hold(fn){if(busy)return;busy=true;L.classList.add('on');try{LV.currentTime=0;var p=LV.play();p&&p.catch(function(){})}catch(e){}setTimeout(fn,1800)}
+function hold(fn){if(busy)return;busy=true;L.classList.add('on');try{LV.currentTime=0;var p=LV.play();p&&p.catch(function(){})}catch(e){}setTimeout(fn,1400)}
 addEventListener('pageshow',function(e){busy=false;L&&L.classList.remove('on')});
 d.addEventListener('click',function(e){
  var a=e.target.closest('a[href]');if(!a||a.hasAttribute('data-noload')||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
@@ -18,7 +18,9 @@ d.addEventListener('click',function(e){
 var nav=$('.nav'),bar=$('.bar'),bg=$('.burger'),mn=$('.menu');
 function onScroll(){var y=scrollY;nav.classList.toggle('solid',y>40);var h=d.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+'%'}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''});
+bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':'';d.body.classList.toggle('mo',o)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open'))bg.click()});
+$$('.menu a').forEach(function(a){a.addEventListener('click',function(){if(mn.classList.contains('open')){mn.classList.remove('open');bg.classList.remove('open');d.body.style.overflow='';d.body.classList.remove('mo')}})});
 /* reveal + counters */
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);
  $$('[data-count]',x.target).concat(x.target.hasAttribute('data-count')?[x.target]:[]).forEach(count)}})},{threshold:.15});
